@@ -1,0 +1,3 @@
+// Consecutive frames, to look at motion: node tools/strip.mjs '[{"id":"a","s":"crash","t":0.9,"dt":0.35,"n":8}]'  ->  out/s_<id><k>.jpg
+import fs from 'fs';import {bundle,open} from './browser.mjs';fs.mkdirSync('out',{recursive:true});
+const {b,p}=await open(await bundle());for(const j of JSON.parse(process.argv[2])){const ms=[];for(let k=0;k<j.n;k++){const u=await p.evaluate(o=>window.shot(o),{s:j.s,t:j.t+k*j.dt});ms.push(Math.round(await p.evaluate('window.ms')));fs.writeFileSync(`out/s_${j.id}${k}.jpg`,Buffer.from(u.split(',')[1],'base64'))}console.log(j.s,ms.join(' '),'ms')}await b.close();

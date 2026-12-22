@@ -1,0 +1,12 @@
+import * as THREE from 'three';
+import {Engine} from './engine.js';import {G,mkMat} from './mat.js';import {Bike,B} from './bike.js';import {Pelican} from './pelican.js';import {V} from './util.js';
+const W=1920,H=1080;const E=new Engine(document.getElementById('c'),W,H);
+E.addSky('st',`vec3 sky(vec3 d){float t=d.y;vec3 c=mix(vec3(.20,.24,.30),vec3(.05,.07,.10),smoothstep(-.1,.8,t));c+=vec3(1.2,1.1,.95)*smoothstep(.75,.95,dot(d,normalize(vec3(-.4,.6,.7))))*2.;c+=vec3(.5,.7,1.)*smoothstep(.7,.95,dot(d,normalize(vec3(.3,.3,-.9))))*1.5;if(t<0.)c=mix(c,vec3(.05),smoothstep(0.,-.1,t));return c;}`);
+const sc=new THREE.Scene();const bike=new Bike(),pel=new Pelican();const rider=new THREE.Group();rider.add(bike.group,pel.group);sc.add(rider);
+const fl=new THREE.Mesh(new THREE.PlaneGeometry(60,60),mkMat({alb:[.12,.12,.125],rough:.7,world:true}));fl.rotation.x=-Math.PI/2;sc.add(fl);
+G.uSunDir.value.set(.35,.8,.6).normalize();G.uSunCol.value.setRGB(3,2.8,2.5);
+const cam=new THREE.PerspectiveCamera(30,W/H,.05,200);
+window.shot=(o)=>{const P={t:o.t||1,crankA:o.ca??-.9,open:o.open||0,wind:o.wind??.5,...(o.P||{})};bike.pose({crankA:P.crankA,wheelA:o.wa||0,blur:o.blur||0,lamp:o.lamp||0,tail:0});pel.pose(P);const a=V().copy(pel.knotP);for(const s of pel.tails)s.init=false;for(let i=0;i<60;i++)pel.simScarf(1/30,V(-(o.ws??7),.5,0),V(0,-9.8,0),i/30,a,V(0,1,0));pel.scarfUpdate();
+ G.uTime.value=P.t;cam.fov=o.fov||30;cam.position.set(...o.pos);cam.up.set(0,1,0);cam.lookAt(...o.at);cam.updateProjectionMatrix();E.resetHist();if(o.sun)G.uSunDir.value.set(...o.sun).normalize();if(o.sunc)G.uSunCol.value.setRGB(...o.sunc);
+ const t0=performance.now();E.render(sc,cam,{sky:'st',shadow:{at:V(0,.9,0),r:1.6},shutter:0,grade:{exp:o.exp??1,vig:.2,grain:0}});const u=document.getElementById('c').toDataURL('image/jpeg',.92);window.ms=performance.now()-t0;return u};
+window.ready=1;

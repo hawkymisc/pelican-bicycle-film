@@ -1,0 +1,19 @@
+{
+  "name": "pelican-bicycle-film",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A 64-second 3DCG short film of a pelican riding a bicycle, made entirely with code",
+  "type": "module",
+  "scripts": {
+    "setup": "bash scripts/setup.sh",
+    "build": "bash scripts/build.sh all",
+    "audio": "bash scripts/build.sh audio",
+    "video": "bash scripts/build.sh video",
+    "mux": "bash scripts/build.sh mux"
+  },
+  "dependencies": {
+    "esbuild": "^0.28.2",
+    "playwright-core": "^1.66.1",
+    "three": "^0.188.0"
+  }
+}
