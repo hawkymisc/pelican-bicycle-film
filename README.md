@@ -86,6 +86,8 @@ samples/          使用している音源と一覧
 
 ## 素材とライセンス
 
+**コード**：[MIT License](LICENSE)。`samples/VSCO-2-CE/` の音源は対象外で、次のとおりCC0です。
+
 **オーケストラ音源**：[VSCO 2: Community Edition](https://github.com/sgossner/VSCO-2-CE)（Versilian Studios / Sam Gossner、Ivy Audio / Simon Dalzell）、CC0 1.0。
 再配布できるライセンスなので、この曲で使う183ファイル（約260MB）を無改変で `samples/VSCO-2-CE/` に同梱しています。原文は同じフォルダの `LICENSE` と `Readme.txt` にあります。配布元のページ：<http://vis.versilstudios.net/vsco-community.html>
 
@@ -99,5 +101,3 @@ bash scripts/fetch-samples.sh "F Horn"   # パスに文字列を含むものだ�
 **フォント**：Noto CJK（SIL Open Font License 1.1）。同梱していません。
 
 **ライブラリ**：three.js（MIT）、esbuild（MIT）、playwright-core（Apache-2.0）ほか。npm と pip で導入します。
-
-コード自体のライセンスは、まだ設定していません。

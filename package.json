@@ -2,6 +2,7 @@
   "name": "pelican-bicycle-film",
   "version": "1.0.0",
   "private": true,
+  "license": "MIT",
   "description": "A 64-second 3DCG short film of a pelican riding a bicycle, made entirely with code",
   "type": "module",
   "scripts": {
